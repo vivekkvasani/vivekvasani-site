@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vivek Vasani — Release Manager</title>
+  <meta name="description" content="Release Manager at Salesforce. I ship enterprise software at scale — 200+ releases a year, zero customer fires." />
+  <meta property="og:title" content="Vivek Vasani — Release Manager" />
+  <meta property="og:description" content="Release Manager at Salesforce. I ship enterprise software at scale." />
+  <meta property="og:image" content="assets/headshot.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+
+  <header class="nav">
+    <div class="deploy-bar" aria-hidden="true">
+      <div class="deploy-bar-fill" id="deploy-fill"></div>
+      <div class="deploy-bar-label">
+        <span class="deploy-prompt">▸</span>
+        <span id="deploy-stage">idle</span>
+        <span class="deploy-pct" id="deploy-pct">0%</span>
+      </div>
+    </div>
+    <div class="nav-row">
+      <a href="#" class="brand">
+        <span class="brand-mark">VV</span>
+        <span class="brand-text">Vivek Vasani</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#story">Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="dot"></span> Release Manager · Salesforce</p>
+          <h1>
+            I ship software<br/>
+            <span class="accent-text">at scale</span>—without<br/>
+            breaking things.
+          </h1>
+          <div class="terminal" aria-label="Terminal output">
+            <div class="terminal-bar">
+              <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+              <span class="terminal-title">~/vivek-vasani — zsh</span>
+            </div>
+            <div class="terminal-body">
+              <p class="t-line"><span class="t-prompt">$</span> <span class="t-cmd" id="t-cmd"></span><span class="t-cursor" id="t-cursor">▍</span></p>
+              <p class="t-line t-out" id="t-out1"></p>
+              <p class="t-line t-out" id="t-out2"></p>
+              <p class="t-line t-out" id="t-out3"></p>
+            </div>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Let's talk →</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/vivek-vasani" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn ghost" href="mailto:vivekvasani93@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <div class="photo-ring">
+            <img src="assets/headshot.png" alt="Vivek Vasani" />
+          </div>
+          <figure class="quote-card" aria-live="polite">
+            <blockquote id="rotating-quote">
+              <p class="q-text">"Move fast and don't break things."</p>
+              <footer class="q-attr">— Adapted, every release manager ever</footer>
+            </blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="pipeline" aria-label="Release pipeline animation">
+      <div class="pipeline-inner">
+        <div class="pipeline-track">
+          <div class="stage" data-stage="commit">
+            <div class="stage-node"><span class="node-glyph">⌥</span></div>
+            <span class="stage-label">commit</span>
+          </div>
+          <div class="connector"><span class="packet"></span></div>
+          <div class="stage" data-stage="build">
+            <div class="stage-node"><span class="node-glyph">⚙</span></div>
+            <span class="stage-label">build</span>
+          </div>
+          <div class="connector"><span class="packet"></span></div>
+          <div class="stage" data-stage="test">
+            <div class="stage-node"><span class="node-glyph">✓</span></div>
+            <span class="stage-label">test</span>
+          </div>
+          <div class="connector"><span class="packet"></span></div>
+          <div class="stage canary" data-stage="canary">
+            <div class="stage-node"><span class="node-glyph">◐</span></div>
+            <span class="stage-label">canary</span>
+          </div>
+          <div class="connector"><span class="packet"></span></div>
+          <div class="stage" data-stage="prod">
+            <div class="stage-node"><span class="node-glyph">▲</span></div>
+            <span class="stage-label">prod</span>
+          </div>
+        </div>
+        <p class="pipeline-tag"><span class="pipeline-prompt">$</span> deploy --safe --observe</p>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stats-inner">
+        <div class="stat numeric">
+          <div class="stat-tag">experience</div>
+          <div class="num">10<span>+</span></div>
+          <div class="label">Years across release management, SaaS delivery, and process engineering</div>
+        </div>
+
+        <div class="stat callout now">
+          <div class="stat-tag"><span class="live-dot"></span> now</div>
+          <div class="callout-headline">Shipping Weekly</div>
+          <div class="label">A new release rolling out to enterprise customers every week</div>
+        </div>
+
+        <div class="stat callout scope">
+          <div class="stat-tag">scope</div>
+          <div class="callout-headline">Hybrid Cloud</div>
+          <div class="label">Coordinating across on-premise data centers and public cloud infrastructure</div>
+        </div>
+
+        <div class="stat callout bar">
+          <div class="stat-tag">the bar</div>
+          <div class="callout-headline">Zero</div>
+          <div class="label">customer-visible regressions. The only acceptable target — everything else is process.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="section-eyebrow">Work</p>
+          <h2>Where I've shipped.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="role current">
+            <div class="role-meta">
+              <span class="when">Sep 2025 — Now</span>
+              <span class="loc">San Francisco</span>
+            </div>
+            <div class="role-body">
+              <h3>Release Manager <span class="at">at</span> <span class="company">Salesforce</span></h3>
+              <p>
+                Owning release operations for one of the world's largest enterprise cloud platforms.
+                Every patch and emergency release I ship has to land safely for customers running their
+                businesses on Salesforce — without disruption, without surprise, without downtime.
+              </p>
+              <ul class="tags">
+                <li>Customer-Safe Releases</li>
+                <li>Patch &amp; Emergency Releases</li>
+                <li>Major Release Coordination</li>
+                <li>Release Automation</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <span class="when">Jul 2020 — Sep 2025</span>
+              <span class="loc">Mountain View · 5 yrs</span>
+            </div>
+            <div class="role-body">
+              <h3>Engineering Release Manager <span class="at">at</span> <span class="company">HealthEdge</span></h3>
+              <p>
+                Owned end-to-end release delivery across AWS, Azure, and on-prem environments for
+                enterprise healthcare SaaS. Built the governance, the automation, and the culture from
+                the ground up.
+              </p>
+              <ul class="bullets">
+                <li>Spearheaded delivery of <strong>200+ enterprise SaaS releases annually</strong> across hybrid cloud</li>
+                <li>Cut manual release effort by <strong>60%</strong> through Jenkins, Bitbucket, and Nexus CI/CD</li>
+                <li>Established Change Control Board governance — <strong>40% drop in post-release incidents</strong></li>
+                <li>Introduced <strong>blue-green and canary deployments</strong> for zero-downtime SaaS releases</li>
+                <li>Launched a Release Candidate &amp; Early Adopter program for tighter customer feedback loops</li>
+                <li>Backported <strong>600+ defects</strong> across major and patch releases — 30% incident reduction</li>
+                <li>Mentored global teams on Agile, DevOps, and incident prevention</li>
+              </ul>
+              <ul class="tags">
+                <li>AWS</li><li>Azure</li><li>Jenkins</li><li>SAFe Agile</li><li>ITIL</li><li>CCB</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <span class="when">Oct 2018 — Jun 2020</span>
+              <span class="loc">Boston</span>
+            </div>
+            <div class="role-body">
+              <h3>SAP Consultant <span class="at">at</span> <span class="company">xSuite Solutions</span></h3>
+              <p>
+                Led full-cycle SAP implementations: project management, technical execution, on-prem
+                infrastructure, and the BRDs/FRDs that make a go-live actually go.
+              </p>
+              <ul class="bullets">
+                <li>Streamlined client operations <strong>30%</strong> via redesigned business process workflows</li>
+                <li>Engineered on-prem app and content servers from scratch — security, HA, the works</li>
+                <li>Built UAT automation frameworks that cut defect rates <strong>25%</strong></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <span class="when">Jul 2017 — Dec 2017</span>
+              <span class="loc">Boston</span>
+            </div>
+            <div class="role-body">
+              <h3>Business Analyst <span class="at">at</span> <span class="company">OPKO Diagnostics</span></h3>
+              <p>
+                Stood up SAP BusinessOne end-to-end as project lead in 6 months. Built the BOM that
+                unlocked product lifecycle visibility.
+              </p>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <span class="when">Feb 2016 — Jul 2016</span>
+              <span class="loc">Mumbai</span>
+            </div>
+            <div class="role-body">
+              <h3>Customer Success Engineer <span class="at">at</span> <span class="company">Talview</span></h3>
+              <p>
+                Drove enterprise SaaS adoption to 100% within key accounts. Designed the "Managed
+                Services" model that lifted company revenue <strong>20%</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <span class="when">Apr 2014 — Sep 2014</span>
+              <span class="loc">Mumbai</span>
+            </div>
+            <div class="role-body">
+              <h3>Process Engineer Intern <span class="at">at</span> <span class="company">Mahindra Group</span></h3>
+              <p>
+                First engineering role out of school. Process improvement work — where I learned how
+                to find a bottleneck and fix it.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="section alt">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="section-eyebrow">Stack</p>
+          <h2>What I work with.</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h4>Release &amp; CI/CD</h4>
+            <ul>
+              <li>Jenkins · GitHub · GitLab · Bitbucket</li>
+              <li>Nexus · GitOps · CI/CD pipelines</li>
+              <li>Blue-Green · Canary · Feature Toggles</li>
+              <li>Rollback strategies</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h4>Cloud &amp; SaaS</h4>
+            <ul>
+              <li>AWS · GCP · Azure · Hybrid Cloud</li>
+              <li>Docker · Kubernetes</li>
+              <li>Terraform · Ansible</li>
+              <li>B2B / B2C SaaS delivery</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h4>Agile &amp; Program</h4>
+            <ul>
+              <li>SAFe · Scrum · Kanban</li>
+              <li>Lean Six Sigma</li>
+              <li>Jira · Confluence · PI Planning</li>
+              <li>Scaled Agile Teams</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h4>Risk &amp; Incident</h4>
+            <ul>
+              <li>ITIL Framework · RCA</li>
+              <li>Post-Mortem Analysis</li>
+              <li>Change Control / Advisory Boards</li>
+              <li>Go/No-Go Governance</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h4>Leadership</h4>
+            <ul>
+              <li>Stakeholder Management</li>
+              <li>Release Communications</li>
+              <li>Executive Reporting</li>
+              <li>Customer Empathy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="story" class="section">
+      <div class="section-inner narrow">
+        <div class="section-head">
+          <p class="section-eyebrow">Story</p>
+          <h2>How I got here.</h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Release management is the job most people don't notice — until something goes wrong.
+            My work is to make sure they keep not noticing.
+          </p>
+          <p>
+            Today, that's at Salesforce Core, where every patch and emergency release has to land
+            cleanly across hundreds of customer instances. Before that, five years at HealthEdge
+            building release engineering from scratch — governance, automation, and the rituals teams
+            need to ship reliably at scale.
+          </p>
+          <p>
+            The order I care about: <strong>customer well-being, release quality, and velocity</strong>
+            — balanced, not ranked. Customer trust sets the floor. Quality holds it. And when
+            something does go wrong, velocity is what gets us back to good — the speed of remediation
+            is itself a measure of customer care.
+          </p>
+        </div>
+
+        <div class="education">
+          <div class="edu-block">
+            <p class="section-eyebrow small">Education</p>
+            <ul>
+              <li>
+                <strong>M.S. Engineering Management</strong>
+                <span>Northeastern University · 2016 – 2018</span>
+              </li>
+              <li>
+                <strong>B.Tech Mechanical Engineering</strong>
+                <span>NMIMS University, Mumbai · 2011 – 2015</span>
+              </li>
+              <li>
+                <strong>Information Systems Specialization</strong>
+                <span>University of Minnesota (Coursera) · 2019 – 2020</span>
+              </li>
+            </ul>
+          </div>
+          <div class="edu-block">
+            <p class="section-eyebrow small">Certifications</p>
+            <ul>
+              <li><strong>Lean Six Sigma Green Belt</strong> <span>KPMG</span></li>
+              <li><strong>AWS Fundamentals: Going Cloud Native</strong> <span>AWS</span></li>
+              <li><strong>Economic Decision Making</strong> <span>Northeastern College of Engineering</span></li>
+              <li><strong>Information Systems</strong> <span>University of Minnesota</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="section-inner narrow">
+        <p class="section-eyebrow">Contact</p>
+        <h2 class="contact-heading">Want to talk shop?</h2>
+        <p class="contact-sub">
+          Release management, DevOps, scaling delivery teams — or just to say hi. Pick a channel.
+        </p>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:vivekvasani93@gmail.com">
+            <span class="ck-label">Email</span>
+            <span class="ck-value">vivekvasani93@gmail.com</span>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/vivek-vasani" target="_blank" rel="noopener">
+            <span class="ck-label">LinkedIn</span>
+            <span class="ck-value">linkedin.com/in/vivek-vasani</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Vivek Vasani</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    root.dataset.theme = saved || 'dark';
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.role, .stack-card, .stat, .contact-card').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+
+    // Animate numeric stats (skip non-numeric like "1P")
+    const animateNum = (el) => {
+      const suffixEl = el.querySelector('span');
+      const suffix = suffixEl ? suffixEl.outerHTML : '';
+      const raw = el.textContent.replace(/\D/g, '');
+      const target = parseInt(raw, 10);
+      if (isNaN(target)) return;
+      let current = 0;
+      const step = Math.max(1, Math.floor(target / 30));
+      const tick = () => {
+        current = Math.min(current + step, target);
+        el.innerHTML = current + suffix;
+        if (current < target) requestAnimationFrame(tick);
+      };
+      tick();
+    };
+    const numObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateNum(e.target);
+          numObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat.numeric .num').forEach(el => numObserver.observe(el));
+
+    // Rotating quotes
+    const QUOTES = [
+      { t: "It's not a bug — it's an undocumented feature.", a: "Anonymous · every standup" },
+      { t: "If it hurts, do it more often.", a: "Martin Fowler · on continuous delivery" },
+      { t: "Hope is not a strategy.", a: "Google SRE Book" },
+      { t: "Premature optimization is the root of all evil.", a: "Donald Knuth" },
+      { t: "Releases are a feature.", a: "Every customer · eventually" },
+      { t: "In production, no one can hear you scream.", a: "SRE folklore · sometime after midnight" },
+      { t: "It works on my machine.", a: "Every developer · the night before launch" },
+      { t: "This is fine.", a: "Internal monologue · hour 3 of an incident bridge" },
+    ];
+    const qBlock = document.getElementById('rotating-quote');
+    if (qBlock) {
+      let qi = 0;
+      const renderQuote = () => {
+        const q = QUOTES[qi];
+        qBlock.classList.remove('show');
+        setTimeout(() => {
+          qBlock.querySelector('.q-text').textContent = `"${q.t}"`;
+          qBlock.querySelector('.q-attr').textContent = `— ${q.a}`;
+          qBlock.classList.add('show');
+        }, 380);
+        qi = (qi + 1) % QUOTES.length;
+      };
+      renderQuote();
+      setInterval(renderQuote, 5500);
+    }
+
+    // Typewriter hero
+    (function typewriter() {
+      const cmdEl = document.getElementById('t-cmd');
+      const cursor = document.getElementById('t-cursor');
+      const outs = ['t-out1', 't-out2', 't-out3'].map(id => document.getElementById(id));
+      if (!cmdEl) return;
+      const cmd = 'WhoAmI --role';
+      const lines = [
+        { text: '> Release Manager @ Salesforce', cls: 'ok' },
+        { text: '> A decade turning chaotic delivery into something teams can trust.', cls: '' },
+        { text: '> Customer trust, release quality, and velocity — balanced in that order.', cls: 'accent' },
+      ];
+      let i = 0;
+      const typeCmd = () => {
+        if (i <= cmd.length) {
+          cmdEl.textContent = cmd.slice(0, i);
+          i++;
+          setTimeout(typeCmd, 70);
+        } else {
+          setTimeout(() => {
+            cursor.classList.add('done');
+            outs.forEach((el, idx) => {
+              setTimeout(() => {
+                el.textContent = lines[idx].text;
+                el.classList.add('show');
+                if (lines[idx].cls) el.classList.add(lines[idx].cls);
+              }, 350 * (idx + 1));
+            });
+          }, 250);
+        }
+      };
+      setTimeout(typeCmd, 400);
+    })();
+
+    // Deploy-style scroll progress
+    (function deployScroll() {
+      const bar = document.querySelector('.deploy-bar');
+      const fill = document.getElementById('deploy-fill');
+      const stageEl = document.getElementById('deploy-stage');
+      const pctEl = document.getElementById('deploy-pct');
+      if (!fill || !bar) return;
+
+      const phaseFor = (pct) => {
+        if (pct >= 99) return { phase: 'shipped', label: 'shipped ✓' };
+        if (pct >= 75) return { phase: 'canary',   label: 'canary' };
+        if (pct >= 50) return { phase: 'testing',  label: 'testing' };
+        if (pct >= 20) return { phase: 'building', label: 'building' };
+        return                  { phase: 'early',    label: 'queued' };
+      };
+
+      // Override label with section if user is in a known section
+      const sectionMap = [
+        { id: '.pipeline', stage: 'pipeline' },
+        { id: '.stats',    stage: 'metrics' },
+        { id: '#work',     stage: 'work-history' },
+        { id: '#stack',    stage: 'stack' },
+        { id: '#story',    stage: 'story' },
+        { id: '#contact',  stage: 'contact' },
+      ];
+
+      const onScroll = () => {
+        const h = document.documentElement;
+        const total = h.scrollHeight - h.clientHeight;
+        const pct = total > 0 ? Math.min(100, Math.max(0, (h.scrollTop / total) * 100)) : 0;
+        fill.style.width = pct + '%';
+        pctEl.textContent = Math.round(pct) + '%';
+
+        const { phase, label: phaseLabel } = phaseFor(pct);
+        bar.dataset.phase = phase;
+
+        // Section-based label override (except when shipped)
+        let activeSection = null;
+        const offset = 80;
+        for (const s of sectionMap) {
+          const el = document.querySelector(s.id);
+          if (el && el.getBoundingClientRect().top - offset <= 0) activeSection = s.stage;
+        }
+
+        if (pct >= 99) {
+          stageEl.textContent = 'shipped ✓';
+        } else if (activeSection) {
+          stageEl.textContent = activeSection;
+        } else {
+          stageEl.textContent = phaseLabel;
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Pipeline animation — sequence stages and packets
+    const pipeline = document.querySelector('.pipeline');
+    if (pipeline) {
+      const pipeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) pipeline.classList.add('run');
+          else pipeline.classList.remove('run');
+        });
+      }, { threshold: 0.3 });
+      pipeObserver.observe(pipeline);
+    }
+  </script>
+</body>
+</html>
